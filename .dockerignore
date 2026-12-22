@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+scripts/
+*.md
+.dockerignore
+Dockerfile
+fly.toml
+render.yaml

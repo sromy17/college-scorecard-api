@@ -1,0 +1,33 @@
+# College Scorecard Outcomes API — Fly.io starter config.
+# Deploy (from this code/ directory, once Shravan has a Fly account):
+#   fly launch --no-deploy   # only if it asks to overwrite this file, say no
+#   fly secrets set RAPIDAPI_PROXY_SECRET=<secret from RapidAPI dashboard>
+#   fly deploy
+# Free-tier oriented: smallest VM, scales to zero when idle. Cold start on
+# the first request after idle is a few seconds — acceptable for this API.
+# Fly injects $PORT matching internal_port; the Dockerfile CMD honors it.
+
+app = "college-scorecard-api"
+primary_region = "iad" # US East (N. Virginia) — closest to Durham, NC
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    type = "http"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

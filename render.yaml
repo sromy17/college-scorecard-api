@@ -1,0 +1,20 @@
+# College Scorecard Outcomes API — Render Blueprint starter config.
+# Use: Render dashboard -> New -> Blueprint -> point at the repo containing
+# this file (repo root = this code/ directory). Or deploy manually as a
+# Docker web service using ./Dockerfile.
+# Free-tier notes: Render free web services spin down after ~15 min idle
+# (first request after that takes ~30-60s to wake). Acceptable for launch;
+# a paid instance removes the spin-down if subscribers complain.
+# RAPIDAPI_PROXY_SECRET is sync:false on purpose — set its value in the
+# Render dashboard (Environment tab) from the RapidAPI provider dashboard.
+# Never commit the real secret.
+services:
+  - type: web
+    name: college-scorecard-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: RAPIDAPI_PROXY_SECRET
+        sync: false
